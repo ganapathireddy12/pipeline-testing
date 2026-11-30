@@ -3,8 +3,8 @@ pipeline {
 
   environment {
     DOCKERHUB_USER = 'ganapathi2'
-    IMAGE_NAME = "ganapathi2/static-website"
-    IMAGE_TAG  = "v${BUILD_NUMBER}"
+    IMAGE_NAME     = 'ganapathi2/static-website'
+    IMAGE_TAG      = "v${BUILD_NUMBER}"
     EC2_HOST       = '54.252.251.62'
     EC2_USER       = 'ubuntu'
   }
@@ -31,12 +31,12 @@ pipeline {
 
     stage('Deploy to EC2') {
       steps {
-        sshagent(['ec2-ssh-key']) {
+        withCredentials([sshUserPrivateKey(credentialsId: 'ec2-ssh-key', keyFileVariable: 'SSH_KEY', usernameVariable: 'SSH_USER')]) {
           sh """
-            ssh -o StrictHostKeyChecking=no ${EC2_USER}@${EC2_HOST} "
+            ssh -i "\$SSH_KEY" -o StrictHostKeyChecking=no \${SSH_USER}@${EC2_HOST} "
               docker pull ${IMAGE_NAME}:${IMAGE_TAG} &&
               docker rm -f cricket-static || true &&
-              docker run -d --name cricket-static --restart unless-stopped -p 80:80 ${IMAGE_NAME}:${IMAGE_TAG}
+              docker run -d --name cricket-static --restart unless-stopped -p 127.0.0.1:8081:80 ${IMAGE_NAME}:${IMAGE_TAG}
             "
           """
         }
