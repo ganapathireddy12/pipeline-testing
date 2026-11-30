@@ -1,364 +1,87 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flower For You</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
+    <title>JenOps // Cloud & CI/CD Control Node</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="not-loaded">
-    <div class="night"></div>
-    <div style="position: fixed; top: 650px; left: 50%">
-      <div class="flowers">
-        <div class="flower flower--1">
-          <div class="flower__leafs flower__leafs--1">
-            <div class="flower__leaf flower__leaf--1"></div>
-            <div class="flower__leaf flower__leaf--2"></div>
-            <div class="flower__leaf flower__leaf--3"></div>
-            <div class="flower__leaf flower__leaf--4"></div>
+  <body>
+    <div class="bg-grid"></div>
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <span class="pulse-dot"></span>
+          <span>JENOPS // CI-CD NODE</span>
+        </div>
+        <span class="badge">LIVE ON EC2 · 54.252.251.62</span>
+      </header>
 
-            <div class="flower__white-circle"></div>
+      <section class="hero glass">
+        <p class="eyebrow">AUTOMATED CONTAINER DELIVERY</p>
+        <h1>Ship Static &amp; Cloud Builds Faster</h1>
+        <p class="subtitle">
+          GitHub commit to Jenkins pipeline, Docker Hub registry push, and
+          automated EC2 container rollout—clean, repeatable, and fast.
+        </p>
+        <div class="actions">
+          <a href="#pipeline" class="btn primary">Pipeline Flow</a>
+          <a href="#telemetry" class="btn ghost">Node Specs</a>
+        </div>
+      </section>
 
-            <div class="flower__light flower__light--1"></div>
-            <div class="flower__light flower__light--2"></div>
-            <div class="flower__light flower__light--3"></div>
-            <div class="flower__light flower__light--4"></div>
-            <div class="flower__light flower__light--5"></div>
-            <div class="flower__light flower__light--6"></div>
-            <div class="flower__light flower__light--7"></div>
-            <div class="flower__light flower__light--8"></div>
+      <section id="pipeline" class="grid-3">
+        <article class="card glass">
+          <span class="step">01 / SOURCE</span>
+          <h2>GitHub Main</h2>
+          <p>
+            Push HTML, CSS, Dockerfile, and Jenkinsfile changes to
+            <code>main</code> for clean versioned builds.
+          </p>
+        </article>
+        <article class="card glass">
+          <span class="step">02 / BUILD &amp; PUSH</span>
+          <h2>Docker Hub</h2>
+          <p>
+            Builds tagged release images (<code>vN</code> &amp;
+            <code>latest</code>) on <code>nginx:alpine</code> and pushes to
+            registry.
+          </p>
+        </article>
+        <article class="card glass">
+          <span class="step">03 / DEPLOY</span>
+          <h2>EC2 Port 80</h2>
+          <p>
+            Pulls the latest image over SSH, replaces the running container
+            smoothly, and serves live traffic.
+          </p>
+        </article>
+      </section>
+
+      <section id="telemetry" class="telemetry glass">
+        <div class="telemetry-header">
+          <h2>Target Host Telemetry</h2>
+          <span class="status-pill">● DEPLOYMENT PIPELINE ACTIVE</span>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span class="label">Public IPv4</span>
+            <strong class="value">54.252.251.62</strong>
           </div>
-          <div class="flower__line">
-            <div class="flower__line__leaf flower__line__leaf--1"></div>
-            <div class="flower__line__leaf flower__line__leaf--2"></div>
-            <div class="flower__line__leaf flower__line__leaf--3"></div>
-            <div class="flower__line__leaf flower__line__leaf--4"></div>
-            <div class="flower__line__leaf flower__line__leaf--5"></div>
-            <div class="flower__line__leaf flower__line__leaf--6"></div>
+          <div class="metric">
+            <span class="label">Root Volume</span>
+            <strong class="value">23 GiB (Swap 2 GiB)</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Runtime</span>
+            <strong class="value">Docker + Nginx Alpine</strong>
           </div>
         </div>
+      </section>
 
-        <div class="flower flower--2">
-          <div class="flower__leafs flower__leafs--2">
-            <div class="flower__leaf flower__leaf--1"></div>
-            <div class="flower__leaf flower__leaf--2"></div>
-            <div class="flower__leaf flower__leaf--3"></div>
-            <div class="flower__leaf flower__leaf--4"></div>
-            <div class="flower__white-circle"></div>
-
-            <div class="flower__light flower__light--1"></div>
-            <div class="flower__light flower__light--2"></div>
-            <div class="flower__light flower__light--3"></div>
-            <div class="flower__light flower__light--4"></div>
-            <div class="flower__light flower__light--5"></div>
-            <div class="flower__light flower__light--6"></div>
-            <div class="flower__light flower__light--7"></div>
-            <div class="flower__light flower__light--8"></div>
-          </div>
-          <div class="flower__line">
-            <div class="flower__line__leaf flower__line__leaf--1"></div>
-            <div class="flower__line__leaf flower__line__leaf--2"></div>
-            <div class="flower__line__leaf flower__line__leaf--3"></div>
-            <div class="flower__line__leaf flower__line__leaf--4"></div>
-          </div>
-        </div>
-
-        <div class="flower flower--3">
-          <div class="flower__leafs flower__leafs--3">
-            <div class="flower__leaf flower__leaf--1"></div>
-            <div class="flower__leaf flower__leaf--2"></div>
-            <div class="flower__leaf flower__leaf--3"></div>
-            <div class="flower__leaf flower__leaf--4"></div>
-            <div class="flower__white-circle"></div>
-
-            <div class="flower__light flower__light--1"></div>
-            <div class="flower__light flower__light--2"></div>
-            <div class="flower__light flower__light--3"></div>
-            <div class="flower__light flower__light--4"></div>
-            <div class="flower__light flower__light--5"></div>
-            <div class="flower__light flower__light--6"></div>
-            <div class="flower__light flower__light--7"></div>
-            <div class="flower__light flower__light--8"></div>
-          </div>
-          <div class="flower__line">
-            <div class="flower__line__leaf flower__line__leaf--1"></div>
-            <div class="flower__line__leaf flower__line__leaf--2"></div>
-            <div class="flower__line__leaf flower__line__leaf--3"></div>
-            <div class="flower__line__leaf flower__line__leaf--4"></div>
-          </div>
-        </div>
-
-        <div class="grow-ans" style="--d: 1.2s">
-          <div class="flower__g-long">
-            <div class="flower__g-long__top"></div>
-            <div class="flower__g-long__bottom"></div>
-          </div>
-        </div>
-
-        <div class="growing-grass">
-          <div class="flower__grass flower__grass--1">
-            <div class="flower__grass--top"></div>
-            <div class="flower__grass--bottom"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--1"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--2"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--3"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--4"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--5"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--6"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--7"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--8"></div>
-            <div class="flower__grass__overlay"></div>
-          </div>
-        </div>
-
-        <div class="growing-grass">
-          <div class="flower__grass flower__grass--2">
-            <div class="flower__grass--top"></div>
-            <div class="flower__grass--bottom"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--1"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--2"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--3"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--4"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--5"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--6"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--7"></div>
-            <div class="flower__grass__leaf flower__grass__leaf--8"></div>
-            <div class="flower__grass__overlay"></div>
-          </div>
-        </div>
-
-        <div class="grow-ans" style="--d: 2.4s">
-          <div class="flower__g-right flower__g-right--1">
-            <div class="leaf"></div>
-          </div>
-        </div>
-
-        <div class="grow-ans" style="--d: 2.8s">
-          <div class="flower__g-right flower__g-right--2">
-            <div class="leaf"></div>
-          </div>
-        </div>
-
-        <div class="grow-ans" style="--d: 2.8s">
-          <div class="flower__g-front">
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div
-              class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8"
-            >
-              <div class="flower__g-front__leaf"></div>
-            </div>
-            <div class="flower__g-front__line"></div>
-          </div>
-        </div>
-
-        <div class="grow-ans" style="--d: 3.2s">
-          <div class="flower__g-fr">
-            <div class="leaf"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
-            <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--0">
-          <div class="grow-ans" style="--d: 3s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 2.2s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.4s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.6s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--1">
-          <div class="grow-ans" style="--d: 3.6s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.8s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.2s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--2">
-          <div class="grow-ans" style="--d: 4s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.2s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.4s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.6s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--3">
-          <div class="grow-ans" style="--d: 4s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.2s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.6s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--4">
-          <div class="grow-ans" style="--d: 4s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.2s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.6s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--5">
-          <div class="grow-ans" style="--d: 4s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.2s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.6s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--6">
-          <div class="grow-ans" style="--d: 4.2s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.4s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.6s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 4.8s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-
-        <div class="long-g long-g--7">
-          <div class="grow-ans" style="--d: 3s">
-            <div class="leaf leaf--0"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.2s">
-            <div class="leaf leaf--1"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.5s">
-            <div class="leaf leaf--2"></div>
-          </div>
-          <div class="grow-ans" style="--d: 3.6s">
-            <div class="leaf leaf--3"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div
-      class="sad-emoji1"
-      style="
-        position: fixed;
-        top: 100px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 35px;
-        color: whitesmoke;
-      "
-    >
-      Hello
-    </div>
-    <button
-      id="loveButton"
-      class="sad-emoji"
-      type="button"
-      aria-label="Send love"
-      style="
-        position: fixed;
-        top: 250px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 65px;
-        cursor: pointer;
-        border: 0;
-        background: transparent;
-      "
-    >
-      🥰
-    </button>
-    <script>
-          document.body.classList.remove("not-loaded");
-      const loveButton = document.querySelector("#loveButton");
-      loveButton.addEventListener("click", () => {
-        loveButton.textContent =
-          loveButton.textContent.trim() === "🥰" ? "💚" : "🥰";
-      });
-    </script>
+      <footer class="footer">
+        <span>Deployed via Jenkins Pipeline · Cloud &amp; DevOps Lab</span>
+      </footer>
+    </main>
   </body>
 </html>
