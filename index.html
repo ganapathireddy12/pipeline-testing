@@ -3,132 +3,351 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JenOps // Cloud & CI/CD Control Node</title>
+    <meta
+      name="description"
+      content="A live-look command center for the JenOps continuous delivery pipeline."
+    />
+    <meta name="theme-color" content="#0b0d0f" />
+    <title>JenOps — Deployment Control</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-
-    <main class="shell">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="#" aria-label="JenOps home">
-          <span class="brand-mark">J</span>
-          <span>JENOPS</span>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="JenOps overview">
+          <span class="brand-symbol">J<span>.</span></span>
+          <span class="brand-name"
+            >jenops<small>DEPLOYMENT CONTROL</small></span
+          >
         </a>
-        <div class="nav-links">
-          <a href="#pipeline">Pipeline</a>
-          <a href="#infrastructure">Infrastructure</a>
-        </div>
-        <div class="live-status">
-          <span class="status-dot"></span>
-          <span>System live</span>
-          <time id="local-clock" aria-label="Local time">--:--:--</time>
-        </div>
-      </nav>
 
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span>01</span> Automated delivery</p>
-          <h1>From commit to<br /><em>production.</em></h1>
-          <p class="subtitle">
-            A reliable CI/CD workflow that builds, ships, and deploys containerized
-            applications with every push.
-          </p>
-          <div class="actions">
-            <a href="#pipeline" class="button primary">Explore pipeline <span>→</span></a>
-            <a href="#infrastructure" class="button secondary">View infrastructure</a>
+        <div class="workspace-label">WORKSPACE</div>
+        <button
+          class="workspace-switch"
+          type="button"
+          aria-label="Current workspace"
+        >
+          <span class="workspace-icon">P</span>
+          <span class="workspace-copy"
+            ><strong>Pipeline Lab</strong
+            ><small>Personal workspace</small></span
+          >
+          <span class="workspace-chevron">⌄</span>
+        </button>
+
+        <nav class="side-nav" aria-label="Dashboard navigation">
+          <a class="nav-item active" href="#overview"
+            ><span class="nav-icon">◫</span> Overview</a
+          >
+          <a class="nav-item" href="#pipeline"
+            ><span class="nav-icon">⌁</span> Pipelines
+            <span class="nav-count">1</span></a
+          >
+          <a class="nav-item" href="#services"
+            ><span class="nav-icon">▦</span> Services</a
+          >
+          <a class="nav-item" href="#activity"
+            ><span class="nav-icon">≋</span> Activity</a
+          >
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-callout">
+            <span class="callout-icon">✳</span>
+            <strong>Ship with confidence.</strong>
+            <p>Every change, one smooth path to production.</p>
+            <a href="#pipeline">View your pipeline <span>↗</span></a>
+          </div>
+          <div class="profile">
+            <span class="avatar">G</span>
+            <span class="profile-name"
+              ><strong>Project owner</strong><small>Free workspace</small></span
+            >
+            <span class="profile-menu" aria-hidden="true">···</span>
           </div>
         </div>
+      </aside>
 
-        <div class="deployment-card" aria-label="Deployment status">
-          <div class="card-toolbar">
-            <div class="window-dots"><i></i><i></i><i></i></div>
-            <span>deployment.log</span>
-            <span class="online">LIVE</span>
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span>Workspace</span><b>/</b><strong>Overview</strong>
           </div>
-          <div class="terminal" id="deployment-log" role="log" aria-live="polite" aria-relevant="additions text">
-            <p><span class="prompt">$</span> git push origin main</p>
-            <p class="muted">Initializing Jenkins pipeline...</p>
-            <p><span class="success">✓</span> Source checked out</p>
-            <p><span class="success">✓</span> Docker image built</p>
-            <p><span class="success">✓</span> Pushed to Docker Hub</p>
-            <p><span class="success">✓</span> Deployed to EC2</p>
-            <div class="deploy-result">
-              <span>DEPLOYMENT</span>
-              <strong>SUCCESSFUL</strong>
+          <div class="topbar-actions">
+            <span class="environment"><i></i> DEMO MODE</span>
+            <span class="topbar-divider"></span>
+            <time id="local-clock" aria-label="Current local time"
+              >--:--:--</time
+            >
+            <button
+              class="icon-button"
+              id="motion-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-label="Pause animations"
+              title="Pause animations"
+            >
+              Ⅱ
+            </button>
+          </div>
+        </header>
+
+        <section class="welcome-row">
+          <div>
+            <p class="overline">
+              MONDAY, <span id="current-date">-- --- ----</span>
+            </p>
+            <h1>Good work, <span>builder.</span></h1>
+            <p class="welcome-description">
+              Here’s what’s happening with your delivery pipeline.
+            </p>
+          </div>
+          <button class="run-button" id="run-pipeline" type="button">
+            <span class="run-symbol">▶</span>
+            <span id="run-button-label">Run deployment</span>
+            <span class="button-shortcut">↗</span>
+          </button>
+        </section>
+
+        <section class="overview-grid" aria-label="Pipeline overview">
+          <article class="panel pipeline-panel" id="pipeline">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">DELIVERY PIPELINE</p>
+                <h2>Static website <span class="branch-label">main</span></h2>
+              </div>
+              <span class="more-button" aria-hidden="true">
+                ···
+              </span>
             </div>
-          </div>
-          <div class="card-controls">
-            <button class="demo-button" id="run-pipeline" type="button">Run demo deployment <span>↗</span></button>
-            <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">Pause 3D motion</button>
-          </div>
-          <p class="demo-note">Demo only — this will not deploy to AWS.</p>
-        </div>
-      </section>
 
-      <section id="pipeline" class="pipeline-section">
-        <div class="section-heading">
-          <p class="eyebrow"><span>02</span> Delivery pipeline</p>
-          <h2>One push. Three stages.</h2>
-        </div>
-        <div class="pipeline">
-          <article class="stage" data-stage="source">
-            <div class="stage-number">01</div>
-            <div class="stage-icon" aria-hidden="true">⌘</div>
-            <h3>Source</h3>
-            <p>Changes are pushed from GitHub to the Jenkins CI/CD node.</p>
-            <span class="stage-tag">GitHub · Main</span>
-          </article>
-          <div class="stage-arrow" aria-hidden="true">→</div>
-          <article class="stage" data-stage="build">
-            <div class="stage-number">02</div>
-            <div class="stage-icon" aria-hidden="true">▱</div>
-            <h3>Build &amp; ship</h3>
-            <p>Nginx images are versioned, built, and pushed to Docker Hub.</p>
-            <span class="stage-tag">Docker · Nginx Alpine</span>
-          </article>
-          <div class="stage-arrow" aria-hidden="true">→</div>
-          <article class="stage" data-stage="deploy">
-            <div class="stage-number">03</div>
-            <div class="stage-icon" aria-hidden="true">↗</div>
-            <h3>Deploy</h3>
-            <p>The latest image replaces the running container on EC2.</p>
-            <span class="stage-tag">AWS EC2 · Port 80</span>
-          </article>
-        </div>
-      </section>
-
-      <section id="infrastructure" class="infrastructure">
-        <div>
-          <p class="eyebrow"><span>03</span> Infrastructure</p>
-          <h2>Cloud node</h2>
-        </div>
-        <div class="metrics">
-          <div class="metric">
-            <span>Public IPv4</span>
-            <div class="ip-value">
-              <strong>54.252.251.62</strong>
-              <button id="copy-ip" class="copy-button" type="button">Copy</button>
+            <div class="pipeline-visual">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit orbit-three"></div>
+              <div class="orbit-particle particle-one"></div>
+              <div class="orbit-particle particle-two"></div>
+              <div class="orbit-particle particle-three"></div>
+              <div class="pipeline-node source-node" data-stage="source">
+                <span class="node-icon github-mark">⌘</span>
+                <span class="node-label">SOURCE</span>
+              </div>
+              <div class="pipeline-node build-node" data-stage="build">
+                <span class="node-icon docker-mark">▱</span>
+                <span class="node-label">BUILD</span>
+              </div>
+              <div class="pipeline-node deploy-node" data-stage="deploy">
+                <span class="node-icon cloud-mark">☁</span>
+                <span class="node-label">DEPLOY</span>
+              </div>
+              <div class="core">
+                <span class="core-ring"></span>
+                <span class="core-logo">J<span>.</span></span>
+                <span class="core-caption">JENOPS</span>
+              </div>
+              <div class="flow-line flow-one"></div>
+              <div class="flow-line flow-two"></div>
+              <div class="flow-line flow-three"></div>
             </div>
-            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-          </div>
-          <div class="metric">
-            <span>Root volume</span>
-            <strong>23 GiB</strong>
-          </div>
-          <div class="metric">
-            <span>Runtime</span>
-            <strong>Docker / Nginx</strong>
-          </div>
-        </div>
-      </section>
 
-      <footer>
-        <span>JENOPS / CI-CD CONTROL</span>
-        <span>Built for continuous delivery</span>
-      </footer>
-    </main>
-    <script src="script.js" defer></script>
+            <div class="pipeline-caption">
+              <span class="live-indicator"
+                ><i></i
+                ><strong id="pipeline-status"
+                  >All systems operational</strong
+                ></span
+              >
+              <span id="last-run">Last run · just now</span>
+            </div>
+          </article>
+
+          <article class="panel run-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">LATEST RUN</p>
+                <h2 id="run-state">Build successful</h2>
+              </div>
+              <span class="run-check" id="run-check" aria-label="Successful"
+                >✓</span
+              >
+            </div>
+            <div class="run-meta">
+              <span class="commit-avatar">G</span>
+              <span
+                ><strong>main</strong
+                ><small>commit <code>a83c9e2</code> · just now</small></span
+              >
+            </div>
+            <div class="run-progress" aria-label="Pipeline stages">
+              <div class="progress-track"><span id="progress-fill"></span></div>
+              <div class="progress-labels">
+                <span data-progress-stage="source">Source</span>
+                <span data-progress-stage="build">Build</span>
+                <span data-progress-stage="deploy">Deploy</span>
+              </div>
+            </div>
+            <div class="run-stats">
+              <div>
+                <span>Duration</span><strong id="run-duration">1m 24s</strong>
+              </div>
+              <div>
+                <span>Image tag</span><strong id="image-tag">v42</strong>
+              </div>
+              <div><span>Environment</span><strong>Production</strong></div>
+            </div>
+            <button
+              class="log-link"
+              id="toggle-logs"
+              type="button"
+              aria-expanded="false"
+            >
+              <span>View run logs</span><span id="log-chevron">⌄</span>
+            </button>
+            <div
+              class="run-log"
+              id="run-log"
+              hidden
+              role="log"
+              aria-live="polite"
+            >
+              <p><time>14:22:08</time> Checkout completed</p>
+              <p><time>14:22:32</time> Image built and pushed</p>
+              <p><time>14:23:32</time> Container deployed to EC2</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel activity-panel" id="activity">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">PIPELINE ACTIVITY</p>
+                <h2>Recent runs</h2>
+              </div>
+              <button class="text-button" id="refresh-activity" type="button">
+                <span>↻</span> Refresh
+              </button>
+            </div>
+            <div class="activity-table-wrap">
+              <table class="activity-table">
+                <thead>
+                  <tr>
+                    <th>STATUS</th>
+                    <th>COMMIT</th>
+                    <th>BRANCH</th>
+                    <th>TRIGGERED</th>
+                    <th>DURATION</th>
+                  </tr>
+                </thead>
+                <tbody id="activity-rows">
+                  <tr>
+                    <td>
+                      <span class="table-status success-status"
+                        ><i></i>Passed</span
+                      >
+                    </td>
+                    <td>
+                      <code>a83c9e2</code>
+                      <span class="commit-message">Update homepage</span>
+                    </td>
+                    <td><span class="branch-pill">main</span></td>
+                    <td>Just now</td>
+                    <td>1m 24s</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="table-status success-status"
+                        ><i></i>Passed</span
+                      >
+                    </td>
+                    <td>
+                      <code>f21d4b8</code>
+                      <span class="commit-message">Update styles</span>
+                    </td>
+                    <td><span class="branch-pill">main</span></td>
+                    <td>2 hours ago</td>
+                    <td>1m 18s</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="table-status success-status"
+                        ><i></i>Passed</span
+                      >
+                    </td>
+                    <td>
+                      <code>c9a6e31</code>
+                      <span class="commit-message">Add Docker config</span>
+                    </td>
+                    <td><span class="branch-pill">main</span></td>
+                    <td>Yesterday</td>
+                    <td>1m 32s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="activity-refresh-status" id="activity-refresh-status" role="status">Sample activity · no Jenkins connection</p>
+          </article>
+
+          <article class="panel services-panel" id="services">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">CONNECTED SERVICES</p>
+                <h2>Infrastructure</h2>
+              </div>
+              <span class="service-count">3</span>
+            </div>
+            <div class="service-list">
+              <div class="service-row">
+                <span class="service-icon github-icon">⌘</span>
+                <span class="service-copy"
+                  ><strong>GitHub</strong><small>Source repository</small></span
+                >
+                <span class="service-state"><i></i> Configured</span>
+              </div>
+              <div class="service-row">
+                <span class="service-icon docker-icon">▱</span>
+                <span class="service-copy"
+                  ><strong>Docker Hub</strong
+                  ><small>ganapathireddy2/static-website</small></span
+                >
+                <span class="service-state"><i></i> Configured</span>
+              </div>
+              <div class="service-row">
+                <span class="service-icon aws-icon">☁</span>
+                <span class="service-copy"
+                  ><strong>AWS EC2</strong
+                  ><small>54.252.251.62 · Port 80</small></span
+                >
+                <span class="service-state"><i></i> Configured</span>
+              </div>
+            </div>
+            <div class="endpoint-row">
+              <span
+                ><small>PUBLIC ENDPOINT</small
+                ><strong>54.252.251.62</strong></span
+              >
+              <button class="copy-button" id="copy-ip" type="button">
+                Copy IP
+              </button>
+            </div>
+            <p
+              class="copy-status"
+              id="copy-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </article>
+        </section>
+
+        <footer class="footer">
+          <span>JENOPS <i>·</i> DEPLOYMENT CONTROL</span>
+          <span
+            ><i class="footer-dot"></i> Interactive demo · no live cloud connection <b>·</b>
+            <time id="uptime">00:00:00</time> session</span
+          >
+        </footer>
+      </main>
+    </div>
   </body>
 </html>
