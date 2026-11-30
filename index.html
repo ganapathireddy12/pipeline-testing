@@ -7,80 +7,113 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="bg-grid"></div>
-    <main class="container">
-      <header class="topbar">
-        <div class="brand">
-          <span class="pulse-dot"></span>
-          <span>JENOPS // CI-CD NODE</span>
-        </div>
-        <span class="badge">LIVE ON EC2 · 54.252.251.62</span>
-      </header>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-      <section class="hero glass">
-        <p class="eyebrow">AUTOMATED CONTAINER DELIVERY</p>
-        <h1>Ship Static &amp; Cloud Builds Faster</h1>
-        <p class="subtitle">
-          GitHub commit to Jenkins pipeline, Docker Hub registry push, and
-          automated EC2 container rollout—clean, repeatable, and fast.
-        </p>
-        <div class="actions">
-          <a href="#pipeline" class="btn primary">Pipeline Flow</a>
-          <a href="#telemetry" class="btn ghost">Node Specs</a>
+    <main class="shell">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="JenOps home">
+          <span class="brand-mark">J</span>
+          <span>JENOPS</span>
+        </a>
+        <div class="nav-links">
+          <a href="#pipeline">Pipeline</a>
+          <a href="#infrastructure">Infrastructure</a>
+        </div>
+        <div class="live-status"><span></span> System live</div>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>01</span> Automated delivery</p>
+          <h1>From commit to<br /><em>production.</em></h1>
+          <p class="subtitle">
+            A reliable CI/CD workflow that builds, ships, and deploys containerized
+            applications with every push.
+          </p>
+          <div class="actions">
+            <a href="#pipeline" class="button primary">Explore pipeline <span>→</span></a>
+            <a href="#infrastructure" class="button secondary">View infrastructure</a>
+          </div>
+        </div>
+
+        <div class="deployment-card" aria-label="Deployment status">
+          <div class="card-toolbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span>deployment.log</span>
+            <span class="online">LIVE</span>
+          </div>
+          <div class="terminal">
+            <p><span class="prompt">$</span> git push origin main</p>
+            <p class="muted">Initializing Jenkins pipeline...</p>
+            <p><span class="success">✓</span> Source checked out</p>
+            <p><span class="success">✓</span> Docker image built</p>
+            <p><span class="success">✓</span> Pushed to Docker Hub</p>
+            <p><span class="success">✓</span> Deployed to EC2</p>
+            <div class="deploy-result">
+              <span>DEPLOYMENT</span>
+              <strong>SUCCESSFUL</strong>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="pipeline" class="grid-3">
-        <article class="card glass">
-          <span class="step">01 / SOURCE</span>
-          <h2>GitHub Main</h2>
-          <p>
-            Push HTML, CSS, Dockerfile, and Jenkinsfile changes to
-            <code>main</code> for clean versioned builds.
-          </p>
-        </article>
-        <article class="card glass">
-          <span class="step">02 / BUILD &amp; PUSH</span>
-          <h2>Docker Hub</h2>
-          <p>
-            Builds tagged release images (<code>vN</code> &amp;
-            <code>latest</code>) on <code>nginx:alpine</code> and pushes to
-            registry.
-          </p>
-        </article>
-        <article class="card glass">
-          <span class="step">03 / DEPLOY</span>
-          <h2>EC2 Port 80</h2>
-          <p>
-            Pulls the latest image over SSH, replaces the running container
-            smoothly, and serves live traffic.
-          </p>
-        </article>
+      <section id="pipeline" class="pipeline-section">
+        <div class="section-heading">
+          <p class="eyebrow"><span>02</span> Delivery pipeline</p>
+          <h2>One push. Three stages.</h2>
+        </div>
+        <div class="pipeline">
+          <article class="stage">
+            <div class="stage-number">01</div>
+            <div class="stage-icon" aria-hidden="true">⌘</div>
+            <h3>Source</h3>
+            <p>Changes are pushed from GitHub to the Jenkins CI/CD node.</p>
+            <span class="stage-tag">GitHub · Main</span>
+          </article>
+          <div class="stage-arrow" aria-hidden="true">→</div>
+          <article class="stage">
+            <div class="stage-number">02</div>
+            <div class="stage-icon" aria-hidden="true">▱</div>
+            <h3>Build &amp; ship</h3>
+            <p>Nginx images are versioned, built, and pushed to Docker Hub.</p>
+            <span class="stage-tag">Docker · Nginx Alpine</span>
+          </article>
+          <div class="stage-arrow" aria-hidden="true">→</div>
+          <article class="stage">
+            <div class="stage-number">03</div>
+            <div class="stage-icon" aria-hidden="true">↗</div>
+            <h3>Deploy</h3>
+            <p>The latest image replaces the running container on EC2.</p>
+            <span class="stage-tag">AWS EC2 · Port 80</span>
+          </article>
+        </div>
       </section>
 
-      <section id="telemetry" class="telemetry glass">
-        <div class="telemetry-header">
-          <h2>Target Host Telemetry</h2>
-          <span class="status-pill">● DEPLOYMENT PIPELINE ACTIVE</span>
+      <section id="infrastructure" class="infrastructure">
+        <div>
+          <p class="eyebrow"><span>03</span> Infrastructure</p>
+          <h2>Cloud node</h2>
         </div>
         <div class="metrics">
           <div class="metric">
-            <span class="label">Public IPv4</span>
-            <strong class="value">54.251.251.62</strong>
+            <span>Public IPv4</span>
+            <strong>54.252.251.62</strong>
           </div>
           <div class="metric">
-            <span class="label">Root Volume</span>
-            <strong class="value">23 GiB (Swap 2 GiB)</strong>
+            <span>Root volume</span>
+            <strong>23 GiB</strong>
           </div>
           <div class="metric">
-            <span class="label">Runtime</span>
-            <strong class="value">Docker + Nginx Alpine</strong>
+            <span>Runtime</span>
+            <strong>Docker / Nginx</strong>
           </div>
         </div>
       </section>
 
-      <footer class="footer">
-        <span>Deployed via Jenkins Pipeline · Cloud &amp; DevOps Lab</span>
+      <footer>
+        <span>JENOPS / CI-CD CONTROL</span>
+        <span>Built for continuous delivery</span>
       </footer>
     </main>
   </body>
