@@ -1,77 +1,108 @@
-const clock = document.querySelector("#local-clock");
-const dateLabel = document.querySelector("#current-date");
-const uptimeLabel = document.querySelector("#uptime");
-const startedAt = Date.now();
+const motionToggle = document.querySelector("#motion-toggle");
+const sceneWrap = document.querySelector("#scene-wrap");
+const scene = sceneWrap?.querySelector(".scene");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function updateTime() {
-  const now = new Date();
-  if (clock) {
-    clock.textContent = new Intl.DateTimeFormat(undefined, {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-    }).format(now);
-  }
-  if (dateLabel) {
-    dateLabel.textContent = new Intl.DateTimeFormat(undefined, {
-      weekday: "long",
-      month: "short",
-      day: "2-digit",
-      year: "numeric",
-    }).format(now).toUpperCase();
-  }
-  if (uptimeLabel) {
-    const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-    const hours = String(Math.floor(elapsed / 3600)).padStart(2, "0");
-    const minutes = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
-    const seconds = String(elapsed % 60).padStart(2, "0");
-    uptimeLabel.textContent = `${hours}:${minutes}:${seconds}`;
-  }
-}
-
-updateTime();
-window.setInterval(updateTime, 1000);
-
-const motionToggle = document.querySelector("#motion-toggle");
 let motionPaused = prefersReducedMotion.matches;
 document.body.classList.toggle("motion-paused", motionPaused);
 
 if (motionToggle) {
+  motionToggle.textContent = motionPaused ? "▶" : "Ⅱ";
   motionToggle.setAttribute("aria-pressed", String(motionPaused));
   motionToggle.setAttribute("aria-label", motionPaused ? "Enable animations" : "Pause animations");
-  motionToggle.title = motionPaused ? "Enable animations" : "Pause animations";
-  motionToggle.textContent = motionPaused ? "▶" : "Ⅱ";
   motionToggle.addEventListener("click", () => {
     motionPaused = !motionPaused;
     document.body.classList.toggle("motion-paused", motionPaused);
-    document.body.classList.toggle(
-      "motion-enabled",
-      !motionPaused && prefersReducedMotion.matches,
-    );
+    motionToggle.textContent = motionPaused ? "▶" : "Ⅱ";
     motionToggle.setAttribute("aria-pressed", String(motionPaused));
     motionToggle.setAttribute("aria-label", motionPaused ? "Enable animations" : "Pause animations");
-    motionToggle.title = motionPaused ? "Enable animations" : "Pause animations";
-    motionToggle.textContent = motionPaused ? "▶" : "Ⅱ";
   });
 }
 
-const logToggle = document.querySelector("#toggle-logs");
-const runLog = document.querySelector("#run-log");
-if (logToggle && runLog) {
-  logToggle.addEventListener("click", () => {
-    const expanded = logToggle.getAttribute("aria-expanded") === "true";
-    logToggle.setAttribute("aria-expanded", String(!expanded));
-    runLog.hidden = expanded;
-    logToggle.querySelector("span:first-child").textContent = expanded ? "View run logs" : "Hide run logs";
+if (sceneWrap && scene && !prefersReducedMotion.matches) {
+  sceneWrap.addEventListener("pointermove", (event) => {
+    if (motionPaused || event.pointerType === "touch") return;
+    const bounds = sceneWrap.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    scene.style.setProperty("--tilt-y", `${x * 5}deg`);
+    scene.style.setProperty("--tilt-x", `${y * -3}deg`);
+  });
+
+  sceneWrap.addEventListener("pointerleave", () => {
+    scene.style.setProperty("--tilt-x", "0deg");
+    scene.style.setProperty("--tilt-y", "0deg");
   });
 }
+
+const clock = document.querySelector("#clock");
+const footerClock = document.querySelector("#footer-clock");
+const uptimeLabel = document.querySelector("#uptime");
+const pageStartedAt = Date.now();
+
+function updateClocks() {
+  const now = new Date();
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(now);
+  if (clock) clock.textContent = `${time} UTC`;
+  if (footerClock) footerClock.textContent = `${time.slice(0, 5)} UTC`;
+
+  if (uptimeLabel) {
+    const minutes = Math.floor((Date.now() - pageStartedAt) / 60000);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    uptimeLabel.textContent = `${String(days).padStart(2, "0")}d ${String(hours % 24).padStart(2, "0")}h ${String(minutes % 60).padStart(2, "0")}m`;
+  }
+}
+
+updateClocks();
+window.setInterval(updateClocks, 1000);
+
+const cpuValue = document.querySelector("#cpu-value");
+const cpuMeter = document.querySelector("#cpu-meter");
+const loadValue = document.querySelector("#load-value");
+const memoryValue = document.querySelector("#memory-value");
+const memoryMeter = document.querySelector("#memory-meter");
+const memoryBlocks = [...document.querySelectorAll(".memory-block")];
+const downloadValue = document.querySelector("#download-value");
+const uploadValue = document.querySelector("#upload-value");
+const requestValue = document.querySelector("#request-value");
+const refreshCountdown = document.querySelector("#refresh-count");
+
+function updateTelemetry() {
+  const cpu = Math.min(64, Math.max(19, 32 + Math.round((Math.random() - 0.5) * 12)));
+  const memory = Math.min(67, Math.max(51, 58 + Math.round((Math.random() - 0.5) * 8)));
+  const inbound = (2.1 + Math.random() * 0.9).toFixed(1);
+  const outbound = (0.5 + Math.random() * 0.7).toFixed(1);
+  const requests = (1190 + Math.floor(Math.random() * 190)).toLocaleString("en-US");
+
+  if (cpuValue) cpuValue.textContent = String(cpu);
+  if (cpuMeter) cpuMeter.style.width = `${cpu}%`;
+  if (loadValue) loadValue.textContent = (cpu / 76).toFixed(2);
+  if (memoryValue) memoryValue.textContent = String(memory);
+  if (memoryMeter) memoryMeter.style.width = `${memory}%`;
+  if (downloadValue) downloadValue.textContent = inbound;
+  if (uploadValue) uploadValue.textContent = outbound;
+  if (requestValue) requestValue.textContent = requests;
+  memoryBlocks.forEach((block, index) => {
+    block.style.opacity = index < Math.round((memory / 100) * memoryBlocks.length) ? "1" : "0.35";
+  });
+  if (refreshCountdown) refreshCountdown.textContent = "2.0s";
+}
+
+window.setInterval(updateTelemetry, 2000);
 
 const copyButton = document.querySelector("#copy-ip");
 const copyStatus = document.querySelector("#copy-status");
+
 if (copyButton && copyStatus) {
   copyButton.addEventListener("click", async () => {
-    const address = document.querySelector(".endpoint-row strong")?.textContent.trim();
+    const address = document.querySelector("#endpoint-ip")?.textContent.trim();
     if (!address) {
       copyStatus.textContent = "IP address is unavailable.";
       return;
@@ -100,148 +131,98 @@ if (copyButton && copyStatus) {
   });
 }
 
-const runButton = document.querySelector("#run-pipeline");
-const runButtonLabel = document.querySelector("#run-button-label");
-const pipelineStatus = document.querySelector("#pipeline-status");
-const runState = document.querySelector("#run-state");
-const runCheck = document.querySelector("#run-check");
-const progressFill = document.querySelector("#progress-fill");
-const durationLabel = document.querySelector("#run-duration");
-const imageTag = document.querySelector("#image-tag");
-const lastRun = document.querySelector("#last-run");
-const activityRows = document.querySelector("#activity-rows");
-const stageNodes = [...document.querySelectorAll(".pipeline-node[data-stage]")];
-const progressLabels = [...document.querySelectorAll("[data-progress-stage]")];
-const runLogContent = document.querySelector("#run-log");
+const deployButton = document.querySelector("#deploy-button");
+const deployLabel = document.querySelector("#deploy-label");
+const deployStatus = document.querySelector("#deploy-status");
+const logList = document.querySelector("#log-list");
+const pipelineUnits = [...document.querySelectorAll(".server-unit")];
+let deploymentNumber = 42;
 
-function pause(milliseconds) {
-  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+function addLog({ time, message, detail, tag, tone }) {
+  if (!logList) return;
+  const row = document.createElement("div");
+  row.className = "log-row";
+
+  const timestamp = document.createElement("time");
+  timestamp.textContent = time ?? new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(new Date());
+
+  const dot = document.createElement("span");
+  dot.className = `log-dot log-${tone}`;
+  const title = document.createElement("strong");
+  title.textContent = message;
+  const description = document.createElement("span");
+  description.className = "log-message";
+  description.textContent = detail;
+  const category = document.createElement("span");
+  category.className = "log-tag";
+  category.textContent = tag;
+
+  row.append(timestamp, dot, title, description, category);
+  logList.prepend(row);
+  while (logList.children.length > 6) logList.lastElementChild.remove();
 }
 
-function addActivityRow(commit, message, duration) {
-  const row = document.createElement("tr");
-  row.innerHTML = `
-    <td><span class="table-status success-status"><i></i>Passed</span></td>
-    <td><code></code> <span class="commit-message"></span></td>
-    <td><span class="branch-pill">main</span></td>
-    <td>Just now</td>
-    <td></td>`;
-  row.querySelector("code").textContent = commit;
-  row.querySelector(".commit-message").textContent = message;
-  row.lastElementChild.textContent = duration;
-  activityRows?.prepend(row);
-  if (activityRows?.children.length > 5) activityRows.lastElementChild.remove();
-}
+const pause = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
 
-function setRunLog(lines) {
-  if (!runLogContent) return;
-  runLogContent.replaceChildren();
-  for (const [timestamp, message] of lines) {
-    const paragraph = document.createElement("p");
-    const time = document.createElement("time");
-    time.textContent = timestamp;
-    paragraph.append(time, document.createTextNode(message));
-    runLogContent.append(paragraph);
-  }
-}
+if (deployButton && deployLabel && deployStatus) {
+  deployButton.addEventListener("click", async () => {
+    if (deployButton.disabled) return;
 
-if (runButton && activityRows) {
-  runButton.addEventListener("click", async () => {
-    if (runButton.disabled) return;
+    deployButton.disabled = true;
+    deployLabel.textContent = "Deploying…";
+    deployStatus.textContent = "In progress";
+    deployStatus.classList.remove("metric-green");
+    pipelineUnits.forEach((unit) => unit.classList.remove("server-active"));
 
-    const started = Date.now();
-    const commit = Math.random().toString(16).slice(2, 9);
-    const stageNames = ["Source", "Build", "Deploy"];
-    const logLines = [];
-    runButton.disabled = true;
-    runButtonLabel.textContent = "Running pipeline…";
-    runState.textContent = "Deployment in progress";
-    runCheck.textContent = "↻";
-    runCheck.classList.add("is-running");
-    progressFill.style.width = "0%";
-    progressFill.classList.add("is-running");
-    pipelineStatus.textContent = "Deployment in progress";
-    document.querySelector(".live-indicator")?.classList.add("is-running");
-    stageNodes.forEach((node) => delete node.dataset.state);
-    progressLabels.forEach((label) => delete label.dataset.state);
-
-    const row = document.createElement("tr");
-    row.innerHTML = `
-      <td><span class="table-status running-status"><i></i>Running</span></td>
-      <td><code></code> <span class="commit-message">Manual demo run</span></td>
-      <td><span class="branch-pill">main</span></td>
-      <td>Just now</td><td>—</td>`;
-    row.querySelector("code").textContent = commit;
-    activityRows.prepend(row);
-    lastRun.textContent = "Last run · in progress";
+    const steps = [
+      { message: "Source checked out", detail: "GitHub · branch main", tag: "SOURCE", tone: "blue" },
+      { message: "Container image built", detail: "nginx:alpine · optimized", tag: "BUILD", tone: "amber" },
+      { message: "Image published", detail: "Docker Hub · static-website", tag: "DOCKER", tone: "blue" },
+      { message: "Deployment complete", detail: "Demo finished · no AWS changes", tag: "DEMO", tone: "green" },
+    ];
 
     try {
-      for (let index = 0; index < stageNames.length; index += 1) {
-        const stage = stageNames[index];
-        const node = document.querySelector(`.pipeline-node[data-stage="${["source", "build", "deploy"][index]}"]`);
-        node.dataset.state = "running";
-        progressLabels[index].dataset.state = "running";
-        logLines.push([new Date().toLocaleTimeString(), ` ${stage} started`]);
-        setRunLog(logLines);
-        await pause(prefersReducedMotion.matches ? 100 : 850);
-        node.dataset.state = "complete";
-        progressLabels[index].dataset.state = "complete";
-        progressFill.style.width = `${Math.round(((index + 1) / stageNames.length) * 100)}%`;
-        logLines.push([new Date().toLocaleTimeString(), ` ${stage} completed`]);
-        setRunLog(logLines);
+      for (let index = 0; index < steps.length; index += 1) {
+        const step = steps[index];
+        addLog(step);
+        if (pipelineUnits[index]) pipelineUnits[index].classList.add("server-active");
+        await pause(prefersReducedMotion.matches ? 80 : 720);
       }
-
-      const elapsedSeconds = Math.max(1, Math.round((Date.now() - started) / 1000));
-      const duration = `${Math.floor(elapsedSeconds / 60)}m ${String(elapsedSeconds % 60).padStart(2, "0")}s`;
-      const currentTag = Number(imageTag.textContent.replace(/\D/g, "")) || 42;
-      const nextTag = `v${currentTag + 1}`;
-      const completedAt = new Date().toLocaleTimeString();
-      row.querySelector(".table-status").className = "table-status success-status";
-      row.querySelector(".table-status").lastChild.textContent = "Passed";
-      row.lastElementChild.textContent = duration;
-      row.querySelector(".commit-message").textContent = "Manual demo deployment";
-      runState.textContent = "Build successful";
-      runCheck.textContent = "✓";
-      runCheck.classList.remove("is-running");
-      pipelineStatus.textContent = "All systems operational";
-      document.querySelector(".live-indicator")?.classList.remove("is-running");
-      durationLabel.textContent = duration;
-      imageTag.textContent = nextTag;
-      lastRun.textContent = "Last run · just now";
-      logLines.push([completedAt, ` Deployment successful · ${nextTag}`]);
-      setRunLog(logLines);
+      deploymentNumber += 1;
+      addLog({
+        message: "System healthy",
+        detail: `Preview image v${deploymentNumber} · simulation only`,
+        tag: "HEALTH",
+        tone: "green",
+      });
+      deployStatus.textContent = "Demo complete";
+      deployStatus.classList.add("metric-green");
+      window.setTimeout(() => {
+        deployStatus.textContent = "Operational";
+      }, 2400);
     } catch (error) {
-      row.querySelector(".table-status").className = "table-status failed-status";
-      row.querySelector(".table-status").lastChild.textContent = "Failed";
-      row.lastElementChild.textContent = "Failed";
-      runState.textContent = "Deployment interrupted";
-      runCheck.textContent = "!";
-      runCheck.classList.remove("is-running");
-      runCheck.style.color = "var(--red)";
-      pipelineStatus.textContent = "Demo run interrupted";
-      document.querySelector(".live-indicator")?.classList.remove("is-running");
-      lastRun.textContent = "Last run · failed";
-      console.error("The demo pipeline could not complete:", error);
+      deployStatus.textContent = "Demo interrupted";
+      console.error("The deployment simulation failed:", error);
     } finally {
-      progressFill.classList.remove("is-running");
-      runButton.disabled = false;
-      runButtonLabel.textContent = "Run deployment";
+      deployButton.disabled = false;
+      deployLabel.textContent = "Run deploy demo";
     }
   });
 }
 
-const refreshButton = document.querySelector("#refresh-activity");
-const refreshStatus = document.querySelector("#activity-refresh-status");
-if (refreshButton) {
-  refreshButton.addEventListener("click", async () => {
-    if (refreshButton.classList.contains("is-refreshing")) return;
-    refreshButton.classList.add("is-refreshing");
-    refreshButton.disabled = true;
-    await pause(prefersReducedMotion.matches ? 50 : 550);
-    if (refreshStatus) {
-      refreshStatus.textContent = `Demo snapshot refreshed at ${new Date().toLocaleTimeString()}. No live Jenkins connection.`;
-    }
-    refreshButton.classList.remove("is-refreshing");
-    refreshButton.disabled = false;
+const clearLogButton = document.querySelector("#clear-log");
+if (clearLogButton && logList) {
+  clearLogButton.addEventListener("click", () => {
+    logList.replaceChildren();
+    const emptyState = document.createElement("div");
+    emptyState.className = "log-empty";
+    emptyState.textContent = "Activity log cleared. Run the deploy demo to generate new events.";
+    logList.append(emptyState);
   });
 }

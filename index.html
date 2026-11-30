@@ -3,351 +3,159 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A live-look command center for the JenOps continuous delivery pipeline."
-    />
-    <meta name="theme-color" content="#0b0d0f" />
-    <title>JenOps — Deployment Control</title>
+    <meta name="theme-color" content="#080d16" />
+    <meta name="description" content="A 3D cloud infrastructure observatory and CI/CD demo." />
+    <title>Orbit — Cloud Infrastructure</title>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#overview" aria-label="JenOps overview">
-          <span class="brand-symbol">J<span>.</span></span>
-          <span class="brand-name"
-            >jenops<small>DEPLOYMENT CONTROL</small></span
-          >
-        </a>
+    <div class="backdrop-grid" aria-hidden="true"></div>
+    <div class="ambient ambient-blue" aria-hidden="true"></div>
+    <div class="ambient ambient-violet" aria-hidden="true"></div>
 
-        <div class="workspace-label">WORKSPACE</div>
-        <button
-          class="workspace-switch"
-          type="button"
-          aria-label="Current workspace"
-        >
-          <span class="workspace-icon">P</span>
-          <span class="workspace-copy"
-            ><strong>Pipeline Lab</strong
-            ><small>Personal workspace</small></span
-          >
-          <span class="workspace-chevron">⌄</span>
-        </button>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Orbit home">
+        <span class="brand-glyph"><i></i><i></i><i></i></span>
+        <span>orbit<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Overview</a>
+        <a class="nav-link" href="#infrastructure">Infrastructure</a>
+        <a class="nav-link" href="#activity">Activity</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="demo-badge"><i></i> SIMULATION</span>
+        <time id="clock">--:--:-- UTC</time>
+        <button class="motion-control" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations">Ⅱ</button>
+      </div>
+    </header>
 
-        <nav class="side-nav" aria-label="Dashboard navigation">
-          <a class="nav-item active" href="#overview"
-            ><span class="nav-icon">◫</span> Overview</a
-          >
-          <a class="nav-item" href="#pipeline"
-            ><span class="nav-icon">⌁</span> Pipelines
-            <span class="nav-count">1</span></a
-          >
-          <a class="nav-item" href="#services"
-            ><span class="nav-icon">▦</span> Services</a
-          >
-          <a class="nav-item" href="#activity"
-            ><span class="nav-icon">≋</span> Activity</a
-          >
-        </nav>
-
-        <div class="sidebar-bottom">
-          <div class="sidebar-callout">
-            <span class="callout-icon">✳</span>
-            <strong>Ship with confidence.</strong>
-            <p>Every change, one smooth path to production.</p>
-            <a href="#pipeline">View your pipeline <span>↗</span></a>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> CLOUD INFRASTRUCTURE / AP-SOUTHEAST-2</p>
+          <h1>Your cloud,<br />in <span>orbit.</span></h1>
+          <p class="hero-description">
+            One clear view of your deployment pipeline, container registry, and production node.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#infrastructure">Explore infrastructure <span>↘</span></a>
+            <button class="button button-outline" id="deploy-button" type="button"><span class="button-play">▶</span><span id="deploy-label">Run deploy demo</span></button>
           </div>
-          <div class="profile">
-            <span class="avatar">G</span>
-            <span class="profile-name"
-              ><strong>Project owner</strong><small>Free workspace</small></span
-            >
-            <span class="profile-menu" aria-hidden="true">···</span>
-          </div>
+          <p class="hero-footnote"><span class="pulse-dot"></span> Interactive preview <span class="footnote-divider">/</span> no cloud resources are changed</p>
         </div>
-      </aside>
 
-      <main class="main-content" id="overview">
-        <header class="topbar">
-          <div class="breadcrumbs">
-            <span>Workspace</span><b>/</b><strong>Overview</strong>
+        <div class="scene-wrap" id="scene-wrap" aria-label="Interactive 3D server rack visualization">
+          <div class="scene-label scene-label-top"><span class="label-cross">+</span> NODE / SYD-01 <span class="label-live">ONLINE</span></div>
+          <div class="scene">
+            <div class="floor-glow"></div>
+            <div class="floor-grid"></div>
+            <div class="rack-shadow"></div>
+            <div class="rack" id="rack">
+              <div class="rack-top"></div>
+              <div class="rack-side">
+                <span class="side-vent"></span>
+                <span class="side-label">ORBIT / COMPUTE</span>
+              </div>
+              <div class="rack-front">
+                <div class="rack-header">
+                  <span class="rack-brand"><i></i> ORBIT <small>RACK 01</small></span>
+                  <span class="rack-key">● ● ●</span>
+                </div>
+                <div class="rack-interior">
+                  <div class="rack-rail rail-left"></div>
+                  <div class="rack-rail rail-right"></div>
+                  <div class="server-unit">
+                    <span class="unit-number">01</span><span class="drive-bays"><i></i><i></i><i></i><i></i></span><span class="unit-lights"><i></i><i></i></span><span class="unit-vents"></span>
+                  </div>
+                  <div class="server-unit">
+                    <span class="unit-number">02</span><span class="drive-bays"><i></i><i></i><i></i><i></i></span><span class="unit-lights"><i></i><i></i></span><span class="unit-vents"></span>
+                  </div>
+                  <div class="server-unit server-active">
+                    <span class="unit-number">03</span><span class="drive-bays"><i></i><i></i><i></i><i></i></span><span class="unit-lights"><i></i><i></i></span><span class="unit-vents"></span>
+                  </div>
+                  <div class="server-unit">
+                    <span class="unit-number">04</span><span class="drive-bays"><i></i><i></i><i></i><i></i></span><span class="unit-lights"><i></i><i></i></span><span class="unit-vents"></span>
+                  </div>
+                  <div class="server-unit">
+                    <span class="unit-number">05</span><span class="drive-bays"><i></i><i></i><i></i><i></i></span><span class="unit-lights"><i></i><i></i></span><span class="unit-vents"></span>
+                  </div>
+                  <div class="server-unit">
+                    <span class="unit-number">06</span><span class="drive-bays"><i></i><i></i><i></i><i></i></span><span class="unit-lights"><i></i><i></i></span><span class="unit-vents"></span>
+                  </div>
+                  <div class="rack-base"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="rack-glass"></div>
+              </div>
+            </div>
+            <div class="data-orbit orbit-a"><span></span></div>
+            <div class="data-orbit orbit-b"><span></span></div>
+            <div class="scene-particle particle-a"></div>
+            <div class="scene-particle particle-b"></div>
+            <div class="scene-particle particle-c"></div>
           </div>
-          <div class="topbar-actions">
-            <span class="environment"><i></i> DEMO MODE</span>
-            <span class="topbar-divider"></span>
-            <time id="local-clock" aria-label="Current local time"
-              >--:--:--</time
-            >
-            <button
-              class="icon-button"
-              id="motion-toggle"
-              type="button"
-              aria-pressed="false"
-              aria-label="Pause animations"
-              title="Pause animations"
-            >
-              Ⅱ
-            </button>
+          <div class="scene-label scene-label-bottom"><span>54.252.251.62</span><span class="scene-coordinate">33.8688° S &nbsp; 151.2093° E</span></div>
+          <span class="drag-hint">MOVE TO ROTATE <span>↗</span></span>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="System overview">
+        <div class="status-intro"><span class="status-spark">✳</span><span><strong>All systems nominal</strong><small>Last checked just now</small></span></div>
+        <div class="strip-metric"><span>DEPLOYMENT</span><strong class="metric-green" id="deploy-status">Operational</strong></div>
+        <div class="strip-metric"><span>CONTAINER</span><strong>nginx:alpine</strong></div>
+        <div class="strip-metric"><span>REGION</span><strong>Asia Pacific <small>· Sydney</small></strong></div>
+        <div class="strip-metric"><span>UPTIME</span><strong id="uptime">00d 00h 00m</strong></div>
+      </section>
+
+      <section class="infra-section" id="infrastructure">
+        <div class="section-heading">
+          <div><p class="eyebrow section-eyebrow">01 / INFRASTRUCTURE</p><h2>Node telemetry<span>.</span></h2></div>
+          <span class="refresh-indicator"><i></i> AUTO-REFRESH <b>·</b> <span id="refresh-count">2.0s</span></span>
+        </div>
+        <div class="telemetry-grid">
+          <article class="telemetry-card">
+            <div class="telemetry-top"><span>CPU LOAD</span><span class="telemetry-icon">⌁</span></div>
+            <div class="telemetry-value"><strong id="cpu-value">32</strong><span>%</span><small>4 vCPU</small></div>
+            <div class="meter"><span id="cpu-meter"></span></div>
+            <svg class="sparkline" viewBox="0 0 220 46" preserveAspectRatio="none" aria-label="CPU history"><path class="spark-area" d="M0 37 C12 32 16 35 26 26 S42 34 52 24 S68 22 78 28 S92 19 105 24 S119 13 130 21 S146 17 158 24 S175 11 187 17 S205 10 220 6 V46 H0Z"/><path class="spark-stroke" d="M0 37 C12 32 16 35 26 26 S42 34 52 24 S68 22 78 28 S92 19 105 24 S119 13 130 21 S146 17 158 24 S175 11 187 17 S205 10 220 6"/></svg>
+            <div class="telemetry-foot"><span>Load average</span><strong id="load-value">0.42</strong></div>
+          </article>
+          <article class="telemetry-card">
+            <div class="telemetry-top"><span>MEMORY</span><span class="telemetry-icon memory-icon">▤</span></div>
+            <div class="telemetry-value"><strong id="memory-value">58</strong><span>%</span><small>2.3 / 4 GB</small></div>
+            <div class="meter meter-blue"><span id="memory-meter"></span></div>
+            <div class="memory-visual" aria-hidden="true"><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div><div class="memory-block"></div></div>
+            <div class="telemetry-foot"><span>Swap available</span><strong>1.7 GB</strong></div>
+          </article>
+          <article class="telemetry-card network-card">
+            <div class="telemetry-top"><span>NETWORK I/O</span><span class="telemetry-icon network-icon">⇄</span></div>
+            <div class="network-values"><div><strong id="download-value">2.4</strong><span> Mbps</span><small>↓ INBOUND</small></div><div><strong id="upload-value">0.8</strong><span> Mbps</span><small>↑ OUTBOUND</small></div></div>
+            <div class="network-chart"><div class="chart-lines"></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-label="Network traffic history"><path class="network-fill" d="M0 47 L18 43 L35 47 L52 27 L69 35 L87 40 L104 21 L122 33 L139 37 L157 14 L174 30 L191 28 L209 39 L226 19 L243 26 L261 12 L278 21 L300 8 V60 H0Z"/><path class="network-line" d="M0 47 L18 43 L35 47 L52 27 L69 35 L87 40 L104 21 L122 33 L139 37 L157 14 L174 30 L191 28 L209 39 L226 19 L243 26 L261 12 L278 21 L300 8"/></svg></div>
+            <div class="telemetry-foot"><span>Requests / min</span><strong id="request-value">1,284</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bottom-grid" id="activity">
+        <article class="activity-panel">
+          <div class="section-heading compact-heading"><div><p class="eyebrow section-eyebrow">02 / DEPLOYMENT LOG</p><h2>Recent activity<span>.</span></h2></div><button class="clear-button" id="clear-log" type="button">CLEAR LOG <span>↗</span></button></div>
+          <div class="log-list" id="log-list" role="log" aria-live="polite">
+            <div class="log-row"><time>14:23:32</time><span class="log-dot log-green"></span><strong>Container healthy</strong><span class="log-message">nginx:alpine responding on port 80</span><span class="log-tag">HEALTH</span></div>
+            <div class="log-row"><time>14:22:32</time><span class="log-dot log-blue"></span><strong>Image pushed</strong><span class="log-message">ganapathireddy2/static-website:v42</span><span class="log-tag">DOCKER</span></div>
+            <div class="log-row"><time>14:21:08</time><span class="log-dot log-amber"></span><strong>Build completed</strong><span class="log-message">Jenkins pipeline #42 · 1m 24s</span><span class="log-tag">JENKINS</span></div>
           </div>
-        </header>
+        </article>
+        <aside class="endpoint-card">
+          <p class="eyebrow section-eyebrow">PRODUCTION ENDPOINT</p>
+          <div class="endpoint-address"><span class="endpoint-dot"></span><strong id="endpoint-ip">54.252.251.62</strong></div>
+          <div class="endpoint-meta"><span>HTTP</span><i></i><span>PORT 80</span><i></i><span>EC2</span></div>
+          <div class="endpoint-actions"><a href="http://54.252.251.62" target="_blank" rel="noreferrer">OPEN SITE <span>↗</span></a><button id="copy-ip" type="button">COPY IP <span>⧉</span></button></div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
 
-        <section class="welcome-row">
-          <div>
-            <p class="overline">
-              MONDAY, <span id="current-date">-- --- ----</span>
-            </p>
-            <h1>Good work, <span>builder.</span></h1>
-            <p class="welcome-description">
-              Here’s what’s happening with your delivery pipeline.
-            </p>
-          </div>
-          <button class="run-button" id="run-pipeline" type="button">
-            <span class="run-symbol">▶</span>
-            <span id="run-button-label">Run deployment</span>
-            <span class="button-shortcut">↗</span>
-          </button>
-        </section>
-
-        <section class="overview-grid" aria-label="Pipeline overview">
-          <article class="panel pipeline-panel" id="pipeline">
-            <div class="panel-heading">
-              <div>
-                <p class="panel-kicker">DELIVERY PIPELINE</p>
-                <h2>Static website <span class="branch-label">main</span></h2>
-              </div>
-              <span class="more-button" aria-hidden="true">
-                ···
-              </span>
-            </div>
-
-            <div class="pipeline-visual">
-              <div class="orbit orbit-one"></div>
-              <div class="orbit orbit-two"></div>
-              <div class="orbit orbit-three"></div>
-              <div class="orbit-particle particle-one"></div>
-              <div class="orbit-particle particle-two"></div>
-              <div class="orbit-particle particle-three"></div>
-              <div class="pipeline-node source-node" data-stage="source">
-                <span class="node-icon github-mark">⌘</span>
-                <span class="node-label">SOURCE</span>
-              </div>
-              <div class="pipeline-node build-node" data-stage="build">
-                <span class="node-icon docker-mark">▱</span>
-                <span class="node-label">BUILD</span>
-              </div>
-              <div class="pipeline-node deploy-node" data-stage="deploy">
-                <span class="node-icon cloud-mark">☁</span>
-                <span class="node-label">DEPLOY</span>
-              </div>
-              <div class="core">
-                <span class="core-ring"></span>
-                <span class="core-logo">J<span>.</span></span>
-                <span class="core-caption">JENOPS</span>
-              </div>
-              <div class="flow-line flow-one"></div>
-              <div class="flow-line flow-two"></div>
-              <div class="flow-line flow-three"></div>
-            </div>
-
-            <div class="pipeline-caption">
-              <span class="live-indicator"
-                ><i></i
-                ><strong id="pipeline-status"
-                  >All systems operational</strong
-                ></span
-              >
-              <span id="last-run">Last run · just now</span>
-            </div>
-          </article>
-
-          <article class="panel run-panel">
-            <div class="panel-heading">
-              <div>
-                <p class="panel-kicker">LATEST RUN</p>
-                <h2 id="run-state">Build successful</h2>
-              </div>
-              <span class="run-check" id="run-check" aria-label="Successful"
-                >✓</span
-              >
-            </div>
-            <div class="run-meta">
-              <span class="commit-avatar">G</span>
-              <span
-                ><strong>main</strong
-                ><small>commit <code>a83c9e2</code> · just now</small></span
-              >
-            </div>
-            <div class="run-progress" aria-label="Pipeline stages">
-              <div class="progress-track"><span id="progress-fill"></span></div>
-              <div class="progress-labels">
-                <span data-progress-stage="source">Source</span>
-                <span data-progress-stage="build">Build</span>
-                <span data-progress-stage="deploy">Deploy</span>
-              </div>
-            </div>
-            <div class="run-stats">
-              <div>
-                <span>Duration</span><strong id="run-duration">1m 24s</strong>
-              </div>
-              <div>
-                <span>Image tag</span><strong id="image-tag">v42</strong>
-              </div>
-              <div><span>Environment</span><strong>Production</strong></div>
-            </div>
-            <button
-              class="log-link"
-              id="toggle-logs"
-              type="button"
-              aria-expanded="false"
-            >
-              <span>View run logs</span><span id="log-chevron">⌄</span>
-            </button>
-            <div
-              class="run-log"
-              id="run-log"
-              hidden
-              role="log"
-              aria-live="polite"
-            >
-              <p><time>14:22:08</time> Checkout completed</p>
-              <p><time>14:22:32</time> Image built and pushed</p>
-              <p><time>14:23:32</time> Container deployed to EC2</p>
-            </div>
-          </article>
-        </section>
-
-        <section class="lower-grid">
-          <article class="panel activity-panel" id="activity">
-            <div class="panel-heading">
-              <div>
-                <p class="panel-kicker">PIPELINE ACTIVITY</p>
-                <h2>Recent runs</h2>
-              </div>
-              <button class="text-button" id="refresh-activity" type="button">
-                <span>↻</span> Refresh
-              </button>
-            </div>
-            <div class="activity-table-wrap">
-              <table class="activity-table">
-                <thead>
-                  <tr>
-                    <th>STATUS</th>
-                    <th>COMMIT</th>
-                    <th>BRANCH</th>
-                    <th>TRIGGERED</th>
-                    <th>DURATION</th>
-                  </tr>
-                </thead>
-                <tbody id="activity-rows">
-                  <tr>
-                    <td>
-                      <span class="table-status success-status"
-                        ><i></i>Passed</span
-                      >
-                    </td>
-                    <td>
-                      <code>a83c9e2</code>
-                      <span class="commit-message">Update homepage</span>
-                    </td>
-                    <td><span class="branch-pill">main</span></td>
-                    <td>Just now</td>
-                    <td>1m 24s</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="table-status success-status"
-                        ><i></i>Passed</span
-                      >
-                    </td>
-                    <td>
-                      <code>f21d4b8</code>
-                      <span class="commit-message">Update styles</span>
-                    </td>
-                    <td><span class="branch-pill">main</span></td>
-                    <td>2 hours ago</td>
-                    <td>1m 18s</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="table-status success-status"
-                        ><i></i>Passed</span
-                      >
-                    </td>
-                    <td>
-                      <code>c9a6e31</code>
-                      <span class="commit-message">Add Docker config</span>
-                    </td>
-                    <td><span class="branch-pill">main</span></td>
-                    <td>Yesterday</td>
-                    <td>1m 32s</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="activity-refresh-status" id="activity-refresh-status" role="status">Sample activity · no Jenkins connection</p>
-          </article>
-
-          <article class="panel services-panel" id="services">
-            <div class="panel-heading">
-              <div>
-                <p class="panel-kicker">CONNECTED SERVICES</p>
-                <h2>Infrastructure</h2>
-              </div>
-              <span class="service-count">3</span>
-            </div>
-            <div class="service-list">
-              <div class="service-row">
-                <span class="service-icon github-icon">⌘</span>
-                <span class="service-copy"
-                  ><strong>GitHub</strong><small>Source repository</small></span
-                >
-                <span class="service-state"><i></i> Configured</span>
-              </div>
-              <div class="service-row">
-                <span class="service-icon docker-icon">▱</span>
-                <span class="service-copy"
-                  ><strong>Docker Hub</strong
-                  ><small>ganapathireddy2/static-website</small></span
-                >
-                <span class="service-state"><i></i> Configured</span>
-              </div>
-              <div class="service-row">
-                <span class="service-icon aws-icon">☁</span>
-                <span class="service-copy"
-                  ><strong>AWS EC2</strong
-                  ><small>54.252.251.62 · Port 80</small></span
-                >
-                <span class="service-state"><i></i> Configured</span>
-              </div>
-            </div>
-            <div class="endpoint-row">
-              <span
-                ><small>PUBLIC ENDPOINT</small
-                ><strong>54.252.251.62</strong></span
-              >
-              <button class="copy-button" id="copy-ip" type="button">
-                Copy IP
-              </button>
-            </div>
-            <p
-              class="copy-status"
-              id="copy-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </article>
-        </section>
-
-        <footer class="footer">
-          <span>JENOPS <i>·</i> DEPLOYMENT CONTROL</span>
-          <span
-            ><i class="footer-dot"></i> Interactive demo · no live cloud connection <b>·</b>
-            <time id="uptime">00:00:00</time> session</span
-          >
-        </footer>
-      </main>
-    </div>
+      <footer class="footer"><span><span class="footer-glyph">◈</span> ORBIT INFRASTRUCTURE <i>—</i> DEPLOYMENT OBSERVATORY</span><span>SIMULATED TELEMETRY <i>·</i> <time id="footer-clock">--:-- UTC</time></span></footer>
+    </main>
   </body>
 </html>
