@@ -3,7 +3,7 @@ pipeline {
 
   environment {
     DOCKERHUB_USER = 'ganapathi2'
-    IMAGE_NAME     = "${DOCKERHUB_USER}/cricket-static"
+    IMAGE_NAME     = "${DOCKERHUB_USER}/Static website"
     IMAGE_TAG      = "v${BUILD_NUMBER}"
     EC2_HOST       = '54.252.251.62'
     EC2_USER       = 'ubuntu'
