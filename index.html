@@ -20,7 +20,11 @@
           <a href="#pipeline">Pipeline</a>
           <a href="#infrastructure">Infrastructure</a>
         </div>
-        <div class="live-status"><span></span> System live</div>
+        <div class="live-status">
+          <span class="status-dot"></span>
+          <span>System live</span>
+          <time id="local-clock" aria-label="Local time">--:--:--</time>
+        </div>
       </nav>
 
       <section class="hero">
@@ -43,7 +47,7 @@
             <span>deployment.log</span>
             <span class="online">LIVE</span>
           </div>
-          <div class="terminal">
+          <div class="terminal" id="deployment-log" role="log" aria-live="polite" aria-relevant="additions text">
             <p><span class="prompt">$</span> git push origin main</p>
             <p class="muted">Initializing Jenkins pipeline...</p>
             <p><span class="success">✓</span> Source checked out</p>
@@ -55,6 +59,11 @@
               <strong>SUCCESSFUL</strong>
             </div>
           </div>
+          <div class="card-controls">
+            <button class="demo-button" id="run-pipeline" type="button">Run demo deployment <span>↗</span></button>
+            <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">Pause 3D motion</button>
+          </div>
+          <p class="demo-note">Demo only — this will not deploy to AWS.</p>
         </div>
       </section>
 
@@ -64,7 +73,7 @@
           <h2>One push. Three stages.</h2>
         </div>
         <div class="pipeline">
-          <article class="stage">
+          <article class="stage" data-stage="source">
             <div class="stage-number">01</div>
             <div class="stage-icon" aria-hidden="true">⌘</div>
             <h3>Source</h3>
@@ -72,7 +81,7 @@
             <span class="stage-tag">GitHub · Main</span>
           </article>
           <div class="stage-arrow" aria-hidden="true">→</div>
-          <article class="stage">
+          <article class="stage" data-stage="build">
             <div class="stage-number">02</div>
             <div class="stage-icon" aria-hidden="true">▱</div>
             <h3>Build &amp; ship</h3>
@@ -80,7 +89,7 @@
             <span class="stage-tag">Docker · Nginx Alpine</span>
           </article>
           <div class="stage-arrow" aria-hidden="true">→</div>
-          <article class="stage">
+          <article class="stage" data-stage="deploy">
             <div class="stage-number">03</div>
             <div class="stage-icon" aria-hidden="true">↗</div>
             <h3>Deploy</h3>
@@ -98,7 +107,11 @@
         <div class="metrics">
           <div class="metric">
             <span>Public IPv4</span>
-            <strong>54.252.251.62</strong>
+            <div class="ip-value">
+              <strong>54.252.251.62</strong>
+              <button id="copy-ip" class="copy-button" type="button">Copy</button>
+            </div>
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
           </div>
           <div class="metric">
             <span>Root volume</span>
@@ -116,5 +129,6 @@
         <span>Built for continuous delivery</span>
       </footer>
     </main>
+    <script src="script.js" defer></script>
   </body>
 </html>
