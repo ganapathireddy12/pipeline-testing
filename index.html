@@ -3,85 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ganapathi Reddy | Cloud & DevOps Engineer</title>
+  <title>Ganapathi Reddy Padala | Cloud, DevOps & Full Stack Engineer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
   <header class="navbar">
     <div class="logo">Gana<span>.dev</span></div>
-    <nav>
+    <nav id="nav-links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle Menu">☰</button>
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section class="hero" id="about">
-      <div class="badge">Deployed via GitHub Actions on AWS EC2</div>
-      <h1>Hi, I'm <span>Ganapathi Reddy</span></h1>
+      <div class="status-badge">
+        <span class="pulse"></span> Live on AWS EC2 • Deployed via GitHub Actions
+      </div>
+      <h1>Hi, I'm <span class="gradient-text">Ganapathi Reddy Padala</span></h1>
+      <p class="typing-line">I am a <span id="typed-role"></span><span class="cursor">|</span></p>
       <p class="subtitle">
-        Cloud, DevOps &amp; Full Stack Engineer building automated, scalable cloud-native applications.
+        Automation-first engineer based in India, building resilient cloud-native applications, serverless architectures, and automated CI/CD pipelines. Aspiring to build impactful systems and pursue a career in Japan.
       </p>
       <div class="cta-group">
-        <a href="#projects" class="btn primary">View Projects</a>
-        <a href="https://github.com/ganapathireddy12" target="_blank" class="btn secondary">GitHub</a>
+        <a href="#projects" class="btn primary">Explore Projects</a>
+        <a href="https://github.com/ganapathireddy12" target="_blank" class="btn secondary">GitHub Profile</a>
+        <a href="https://linkedin.com/in/padala-ganapathi-reddy" target="_blank" class="btn secondary">LinkedIn</a>
       </div>
-      <p class="deploy-time">Last loaded: <span id="timestamp"></span></p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>6+</h3>
+          <p>Cloud & Linux Certs</p>
+        </div>
+        <div class="stat-card">
+          <h3>3</h3>
+          <p>Major Clouds (AWS/Azure/GCP)</p>
+        </div>
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Automation-First Mindset</p>
+        </div>
+      </div>
+      <p class="deploy-time">Page rendered: <span id="timestamp"></span></p>
     </section>
 
+    <!-- Skills Section with Interactive Filter -->
     <section class="section" id="skills">
-      <h2>Core Stack</h2>
-      <div class="chips">
-        <span>AWS</span>
-        <span>Docker</span>
-        <span>Kubernetes</span>
-        <span>Terraform</span>
-        <span>GitHub Actions</span>
-        <span>Linux</span>
-        <span>Nginx</span>
-        <span>Java</span>
-        <span>Python</span>
-        <span>React</span>
-        <span>Node.js</span>
-        <span>MongoDB</span>
+      <div class="section-header">
+        <h2>Technical Arsenal</h2>
+        <p>Platforms, automation tools, and full-stack technologies I work with.</p>
+      </div>
+
+      <div class="filter-tabs" id="skill-tabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="cloud">Cloud & IaC</button>
+        <button class="tab" data-filter="devops">DevOps & OS</button>
+        <button class="tab" data-filter="dev">Full Stack</button>
+        <button class="tab" data-filter="tools">Tools</button>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <!-- Cloud & IaC -->
+        <div class="skill-pill" data-category="cloud">AWS</div>
+        <div class="skill-pill" data-category="cloud">Azure</div>
+        <div class="skill-pill" data-category="cloud">GCP</div>
+        <div class="skill-pill" data-category="cloud">AWS Lambda</div>
+        <div class="skill-pill" data-category="cloud">AWS ECS & Fargate</div>
+        <div class="skill-pill" data-category="cloud">Terraform</div>
+        <div class="skill-pill" data-category="cloud">Serverless</div>
+
+        <!-- DevOps & OS -->
+        <div class="skill-pill" data-category="devops">Docker</div>
+        <div class="skill-pill" data-category="devops">Kubernetes</div>
+        <div class="skill-pill" data-category="devops">Linux (RHEL/Ubuntu)</div>
+        <div class="skill-pill" data-category="devops">Ansible</div>
+        <div class="skill-pill" data-category="devops">Jenkins</div>
+        <div class="skill-pill" data-category="devops">GitHub Actions</div>
+        <div class="skill-pill" data-category="devops">Bash Scripting</div>
+        <div class="skill-pill" data-category="devops">Nginx & Apache</div>
+        <div class="skill-pill" data-category="devops">Git & GitHub</div>
+
+        <!-- Full Stack -->
+        <div class="skill-pill" data-category="dev">Java</div>
+        <div class="skill-pill" data-category="dev">Python</div>
+        <div class="skill-pill" data-category="dev">C / C++</div>
+        <div class="skill-pill" data-category="dev">JavaScript</div>
+        <div class="skill-pill" data-category="dev">React</div>
+        <div class="skill-pill" data-category="dev">Node.js</div>
+        <div class="skill-pill" data-category="dev">HTML5 & CSS3</div>
+        <div class="skill-pill" data-category="dev">MongoDB</div>
+        <div class="skill-pill" data-category="dev">MySQL</div>
+
+        <!-- Tools -->
+        <div class="skill-pill" data-category="tools">VS Code</div>
+        <div class="skill-pill" data-category="tools">IntelliJ IDEA</div>
+        <div class="skill-pill" data-category="tools">Postman</div>
+        <div class="skill-pill" data-category="tools">Vercel</div>
+        <div class="skill-pill" data-category="tools">Netlify</div>
       </div>
     </section>
 
+    <!-- Projects Section -->
     <section class="section" id="projects">
-      <h2>Featured Projects</h2>
-      <div class="grid">
-        <article class="card">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <p>Cloud-native apps, UI-focused trackers, and automated deployment pipelines.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="glass-card project-card">
+          <div class="card-top">
+            <span class="badge-tag">Serverless Cloud</span>
+            <span class="card-icon">☁️</span>
+          </div>
           <h3>Serverless Weather Dashboard</h3>
-          <p>Cloud-powered weather app built with AWS Lambda, API integration, and a dynamic responsive UI.</p>
-          <span class="tag">AWS Lambda • Serverless</span>
+          <p>Cloud-powered weather application leveraging AWS Lambda, real-time API integration, serverless architecture, and a dynamic, responsive user interface.</p>
+          <div class="tech-row">
+            <span>AWS Lambda</span>
+            <span>API Gateway</span>
+            <span>JavaScript</span>
+          </div>
         </article>
-        <article class="card">
+
+        <article class="glass-card project-card">
+          <div class="card-top">
+            <span class="badge-tag">Modern UI/UX</span>
+            <span class="card-icon">💚</span>
+          </div>
           <h3>Smart Health Tracker</h3>
-          <p>Modern health tracking application featuring clean UI/UX, interactive dashboards, and data visualization.</p>
-          <span class="tag">UI/UX • Analytics</span>
+          <p>Apple-inspired health tracking web application featuring sleek UI/UX, interactive dashboards, health data visualization, and full mobile responsiveness.</p>
+          <div class="tech-row">
+            <span>React</span>
+            <span>Data Viz</span>
+            <span>Responsive CSS</span>
+          </div>
         </article>
-        <article class="card">
-          <h3>CI/CD Static Site Pipeline</h3>
-          <p>Automated deployment pipeline pushing code from GitHub directly to an AWS EC2 Nginx server via rsync.</p>
-          <span class="tag">GitHub Actions • EC2</span>
+
+        <article class="glass-card project-card">
+          <div class="card-top">
+            <span class="badge-tag">CI/CD Automation</span>
+            <span class="card-icon">🚀</span>
+          </div>
+          <h3>GitHub Actions → AWS EC2 Pipeline</h3>
+          <p>Zero-touch static site deployment workflow syncing repository updates directly to an AWS EC2 Nginx server via SSH and rsync on every push to main.</p>
+          <div class="tech-row">
+            <span>GitHub Actions</span>
+            <span>AWS EC2</span>
+            <span>Nginx</span>
+          </div>
         </article>
       </div>
     </section>
 
+    <!-- Certifications Section -->
+    <section class="section" id="certifications">
+      <div class="section-header">
+        <h2>Certifications</h2>
+        <p>Industry-recognized credentials in cloud, Linux administration, and containers.</p>
+      </div>
+      <div class="certs-grid">
+        <div class="glass-card cert-card">
+          <div class="cert-issuer">Amazon Web Services (AWS)</div>
+          <h3>AWS Certified Developer – Associate</h3>
+        </div>
+        <div class="glass-card cert-card">
+          <div class="cert-issuer">Red Hat</div>
+          <h3>Red Hat Certified System Administrator (RHCSA)</h3>
+        </div>
+        <div class="glass-card cert-card">
+          <div class="cert-issuer">AWS Academy</div>
+          <h3>AWS Academy Cloud Developing</h3>
+        </div>
+        <div class="glass-card cert-card">
+          <div class="cert-issuer">AWS Academy</div>
+          <h3>AWS Academy Cloud Foundations</h3>
+        </div>
+        <div class="glass-card cert-card">
+          <div class="cert-issuer">IBM</div>
+          <h3>Docker Essentials</h3>
+        </div>
+        <div class="glass-card cert-card">
+          <div class="cert-issuer">Broadcom</div>
+          <h3>Cloud & Virtualization Concepts</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Focus Section -->
+    <section class="section" id="education">
+      <div class="section-header">
+        <h2>Education & Focus</h2>
+        <p>Academic foundation and current engineering explorations.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-content">
+            <span class="badge-tag">Education</span>
+            <h3>Your Degree & Branch (e.g., B.Tech in CSE)</h3>
+            <p class="muted">Update your College / University Name • Graduation Year</p>
+            <p>Focused on core computer science, distributed systems, cloud computing, and software engineering.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-content">
+            <span class="badge-tag">Currently Exploring</span>
+            <h3>Scalable Cloud-Native Systems & MEAN Stack</h3>
+            <p class="muted">Continuous Learning</p>
+            <p>Deepening expertise in AWS ECS & Fargate, Infrastructure as Code (Terraform), CI/CD automation, and scalable distributed architectures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
     <section class="section contact" id="contact">
-      <h2>Let's Connect</h2>
-      <p>Open to collaborating on Cloud, DevOps, and open-source projects.</p>
-      <div class="cta-group">
-        <a href="https://linkedin.com/in/padala-ganapathi-reddy" target="_blank" class="btn primary">LinkedIn</a>
-        <a href="https://github.com/ganapathireddy12" target="_blank" class="btn secondary">GitHub</a>
+      <div class="glass-card contact-box">
+        <h2>Let's Build Something Impactful</h2>
+        <p>Open to collaborating on Cloud, DevOps, and open-source projects, as well as global opportunities.</p>
+        <div class="cta-group">
+          <a href="https://linkedin.com/in/padala-ganapathi-reddy" target="_blank" class="btn primary">Connect on LinkedIn</a>
+          <a href="https://github.com/ganapathireddy12" target="_blank" class="btn secondary">Follow on GitHub</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Ganapathi Reddy Padala. Served by Nginx on AWS EC2.</p>
+    <p>© <span id="year"></span> Ganapathi Reddy Padala • Served by Nginx on AWS EC2</p>
   </footer>
 
   <script src="script.js"></script>
